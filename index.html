@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepu's Craft - Handmade Silk Thread Bangles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f9fafb;
+            color: #1f2937;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 2px solid #fce7f3;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #fce7f3, #f3e8ff);
+            padding: 3rem 2rem;
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #4b5563;
+            margin-bottom: 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            height: 3rem;
+            overflow: hidden;
+        }
+
+        .product-price {
+            color: #ec4899;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #ec4899;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            color: white;
+            border-color: transparent;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            background: linear-gradient(135deg, #fce7f3, #f3e8ff);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .admin-card-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .admin-card-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-edit {
+            flex: 1;
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-delete {
+            flex: 1;
+            background: #ef4444;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ec4899;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .contact-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .nav-buttons .btn {
+                display: none;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // State
+        let state = {
+            products: [
+                {
+                    id: 1,
+                    name: 'Gold Tone Silk Thread Bangles',
+                    price: 1500,
+                    category: 'Bangles',
+                    image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400',
+                    stock: 10
+                },
+                {
+                    id: 2,
+                    name: 'White Gloss Kundan Round 3mm',
+                    price: 15,
+                    category: 'Materials',
+                    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400',
+                    stock: 100
+                },
+                {
+                    id: 3,
+                    name: 'Beginner Kit - Premium',
+                    price: 1500,
+                    category: 'Kits',
+                    image: 'https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?w=400',
+                    stock: 5
+                },
+                {
+                    id: 4,
+                    name: 'Beginner Kit - Basic',
+                    price: 970,
+                    category: 'Kits',
+                    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400',
+                    stock: 8
+                }
+            ],
+            settings: {
+                storeName: "Deepu's Craft",
+                tagline: "Handmade with Love",
+                heroTitle: "Welcome to Deepu's Craft",
+                heroDescription: "Discover beautiful handcrafted silk thread bangles and premium jewelry making materials",
+                phone: "+91 860861 6606",
+                email: "info@deepuscraft.com",
+                address: "107B, Arni Road, Sankaranpalayam",
+                city: "Vellore, Tamil Nadu - 632001, India"
+            },
+            cart: [],
+            currentPage: 'home',
+            isAdmin: false,
+            searchTerm: '',
+            selectedCategory: 'All',
+            editingProduct: null,
+            editingSettings: false
+        };
+
+        const categories = ['All', 'Bangles', 'Materials', 'Kits', 'Accessories'];
+
+        // Helper functions
+        function addToCart(productId) {
+            const product = state.products.find(p => p.id === productId);
+            const existing = state.cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                state.cart.push({...product, quantity: 1});
+            }
+            
+            alert('Added to cart!');
+            render();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            render();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = state.cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                }
+            }
+            render();
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('Delete this product?')) {
+                state.products = state.products.filter(p => p.id !== productId);
+                render();
+            }
+        }
+
+        function saveProduct(formData) {
+            if (formData.id) {
+                state.products = state.products.map(p => 
+                    p.id === formData.id ? formData : p
+                );
+            } else {
+                formData.id = Date.now();
+                state.products.push(formData);
+            }
+            state.editingProduct = null;
+            alert('Product saved!');
+            render();
+        }
+
+        function saveSettings(formData) {
+            state.settings = formData;
+            state.editingSettings = false;
+            alert('Settings saved!');
+            render();
+        }
+
+        function showSettingsModal() {
+            state.editingSettings = true;
+            const modal = document.getElementById('settingsModal');
+            
+            document.getElementById('settingStoreName').value = state.settings.storeName;
+            document.getElementById('settingTagline').value = state.settings.tagline;
+            document.getElementById('settingHeroTitle').value = state.settings.heroTitle;
+            document.getElementById('settingHeroDescription').value = state.settings.heroDescription;
+            document.getElementById('settingPhone').value = state.settings.phone;
+            document.getElementById('settingEmail').value = state.settings.email;
+            document.getElementById('settingAddress').value = state.settings.address;
+            document.getElementById('settingCity').value = state.settings.city;
+            
+            modal.classList.add('active');
+        }
+
+        function hideSettingsModal() {
+            const modal = document.getElementById('settingsModal');
+            modal.classList.remove('active');
+            state.editingSettings = false;
+        }
+
+        function handleSettingsSave(e) {
+            e.preventDefault();
+            
+            const formData = {
+                storeName: document.getElementById('settingStoreName').value,
+                tagline: document.getElementById('settingTagline').value,
+                heroTitle: document.getElementById('settingHeroTitle').value,
+                heroDescription: document.getElementById('settingHeroDescription').value,
+                phone: document.getElementById('settingPhone').value,
+                email: document.getElementById('settingEmail').value,
+                address: document.getElementById('settingAddress').value,
+                city: document.getElementById('settingCity').value
+            };
+            
+            saveSettings(formData);
+            hideSettingsModal();
+        }
+
+        function getFilteredProducts() {
+            return state.products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(state.searchTerm.toLowerCase());
+                const matchesCategory = state.selectedCategory === 'All' || product.category === state.selectedCategory;
+                return matchesSearch && matchesCategory;
+            });
+        }
+
+        function getCartTotal() {
+            return state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        // Render functions
+        function renderHeader() {
+            return `
+                <div class="header">
+                    <div class="header-content">
+                        <div class="logo" onclick="state.currentPage = 'home'; render();">
+                            ${state.settings.storeName}
+                        </div>
+                        <div class="nav-buttons">
+                            <button class="btn" onclick="state.currentPage = 'home'; render();">Home</button>
+                            <button class="btn" onclick="state.currentPage = 'products'; render();">Products</button>
+                            <button class="btn" onclick="state.currentPage = 'about'; render();">About</button>
+                            ${state.isAdmin ? `
+                                <button class="btn btn-secondary" onclick="state.currentPage = 'admin'; render();">Admin</button>
+                                <button class="btn" onclick="state.isAdmin = false; state.currentPage = 'home'; render();">Logout</button>
+                            ` : `
+                                <button class="btn btn-secondary" onclick="showLoginModal()">Admin</button>
+                            `}
+                            <div class="cart-icon" onclick="state.currentPage = 'cart'; render();">
+                                🛒
+                                ${state.cart.length > 0 ? `<div class="cart-badge">${state.cart.length}</div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHome() {
+            return `
+                <div class="container">
+                    <div class="hero">
+                        <h1>${state.settings.heroTitle}</h1>
+                        <p>${state.settings.heroDescription}</p>
+                        <button class="btn btn-primary" onclick="state.currentPage = 'products'; render();">Shop Now →</button>
+                    </div>
+
+                    <h2 style="margin-bottom: 1.5rem;">Shop by Category</h2>
+                    <div class="product-grid">
+                        ${categories.slice(1).map(cat => `
+                            <div class="product-card" onclick="state.selectedCategory = '${cat}'; state.currentPage = 'products'; render();" style="cursor: pointer;">
+                                <div style="height: 120px; background: linear-gradient(135deg, #fce7f3, #f3e8ff); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                                    ${cat === 'Bangles' ? '💍' : cat === 'Materials' ? '✨' : cat === 'Kits' ? '🎁' : '🔮'}
+                                </div>
+                                <div class="product-info">
+                                    <h3 style="text-align: center;">${cat}</h3>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="contact-section">
+                        <h2 style="margin-bottom: 1.5rem;">Contact Us</h2>
+                        <p><strong>📍 Address:</strong><br>
+                        ${state.settings.storeName}<br>
+                        ${state.settings.address}<br>
+                        ${state.settings.city}</p>
+                        <p style="margin-top: 1rem;"><strong>📞 Phone:</strong> ${state.settings.phone}</p>
+                        <p><strong>✉️ Email:</strong> ${state.settings.email}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProducts() {
+            const products = getFilteredProducts();
+            return `
+                <div class="container">
+                    <h2 style="margin-bottom: 1.5rem;">Our Products</h2>
+                    
+                    <input 
+                        type="text" 
+                        class="search-bar" 
+                        placeholder="Search products..." 
+                        value="${state.searchTerm}"
+                        oninput="state.searchTerm = this.value; render();"
+                    />
+
+                    <div class="category-filter">
+                        ${categories.map(cat => `
+                            <button 
+                                class="category-btn ${state.selectedCategory === cat ? 'active' : ''}"
+                                onclick="state.selectedCategory = '${cat}'; render();"
+                            >
+                                ${cat}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="product-grid">
+                        ${products.map(product => `
+                            <div class="product-card">
+                                <img src="${product.image}" alt="${product.name}" class="product-image" />
+                                <div class="product-info">
+                                    <div class="product-name">${product.name}</div>
+                                    <div class="product-price">₹${product.price}</div>
+                                    ${product.stock > 0 ? `
+                                        <button class="btn btn-primary" style="width: 100%;" onclick="addToCart(${product.id})">
+                                            Add to Cart
+                                        </button>
+                                    ` : `
+                                        <button class="btn" style="width: 100%; background: #d1d5db; cursor: not-allowed;" disabled>
+                                            Out of Stock
+                                        </button>
+                                    `}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCart() {
+            return `
+                <div class="container">
+                    <h2 style="margin-bottom: 1.5rem;">Shopping Cart</h2>
+                    
+                    ${state.cart.length === 0 ? `
+                        <div style="text-align: center; padding: 4rem;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
+                            <p style="font-size: 1.25rem; color: #6b7280; margin-bottom: 2rem;">Your cart is empty</p>
+                            <button class="btn btn-primary" onclick="state.currentPage = 'products'; render();">Continue Shopping</button>
+                        </div>
+                    ` : `
+                        ${state.cart.map(item => `
+                            <div class="cart-item">
+                                <img src="${item.image}" alt="${item.name}" class="cart-item-image" />
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 0.5rem;">${item.name}</div>
+                                    <div style="color: #ec4899; font-weight: bold;">₹${item.price}</div>
+                                </div>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                                    <span style="width: 3rem; text-align: center; font-weight: 600;">${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                </div>
+                                <div style="font-weight: bold; width: 6rem; text-align: right;">₹${item.price * item.quantity}</div>
+                                <button onclick="removeFromCart(${item.id})" style="border: none; background: none; color: #ef4444; cursor: pointer; font-size: 1.5rem;">🗑️</button>
+                            </div>
+                        `).join('')}
+
+                        <div class="cart-total">
+                            <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">
+                                <span>Total:</span>
+                                <span style="color: #ec4899;">₹${getCartTotal()}</span>
+                            </div>
+                            <p style="color: #6b7280; margin-bottom: 1.5rem;">Taxes and shipping calculated at checkout</p>
+                            <button class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.125rem;">
+                                Proceed to Checkout →
+                            </button>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderAdmin() {
+            if (!state.isAdmin) return renderHome();
+            
+            return `
+                <div class="container">
+                    <h2 style="margin-bottom: 2rem;">Admin Dashboard</h2>
+
+                    <!-- Settings Section -->
+                    <div style="background: white; padding: 1.5rem; border-radius: 1rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3>Website Settings</h3>
+                            <button class="btn btn-primary" onclick="showSettingsModal()">
+                                ⚙️ Edit Settings
+                            </button>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; color: #6b7280;">
+                            <div>
+                                <strong>Store Name:</strong><br>${state.settings.storeName}
+                            </div>
+                            <div>
+                                <strong>Phone:</strong><br>${state.settings.phone}
+                            </div>
+                            <div>
+                                <strong>Email:</strong><br>${state.settings.email}
+                            </div>
+                            <div>
+                                <strong>Address:</strong><br>${state.settings.address}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Section -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                        <h3>Manage Products</h3>
+                        <button class="btn btn-primary" onclick="state.editingProduct = {}; showProductModal();">
+                            ➕ Add New Product
+                        </button>
+                    </div>
+
+                    ${state.products.map(product => `
+                        <div class="admin-card">
+                            <div class="admin-card-header">
+                                <img src="${product.image}" alt="${product.name}" class="admin-card-image" />
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 0.5rem;">${product.name}</div>
+                                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                        <span style="background: #f3e8ff; color: #7c3aed; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600;">${product.category}</span>
+                                        <span style="background: ${product.stock > 5 ? '#d1fae5' : '#fed7aa'}; color: ${product.stock > 5 ? '#065f46' : '#c2410c'}; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600;">Stock: ${product.stock}</span>
+                                    </div>
+                                    <div style="color: #ec4899; font-weight: bold; font-size: 1.25rem;">₹${product.price}</div>
+                                </div>
+                            </div>
+                            <div class="admin-actions">
+                                <button class="btn-edit" onclick="state.editingProduct = ${JSON.stringify(product).replace(/"/g, '&quot;')}; showProductModal();">
+                                    ✏️ Edit
+                                </button>
+                                <button class="btn-delete" onclick="deleteProduct(${product.id})">
+                                    🗑️ Delete
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+
+                    <div style="background: linear-gradient(135deg, #dbeafe, #e0e7ff); padding: 1.5rem; border-radius: 1rem; margin-top: 2rem;">
+                        <h3 style="margin-bottom: 1rem;">📸 How to Upload Images</h3>
+                        <ol style="padding-left: 1.5rem; line-height: 1.75;">
+                            <li>Take a clear photo of your product</li>
+                            <li>Visit <a href="https://imgur.com/upload" target="_blank" style="color: #2563eb; text-decoration: underline;">imgur.com/upload</a></li>
+                            <li>Upload your image</li>
+                            <li>Right-click → Copy image address</li>
+                            <li>Paste URL when adding/editing products</li>
+                        </ol>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAbout() {
+            return `
+                <div class="container">
+                    <div style="background: white; padding: 2rem; border-radius: 1rem;">
+                        <h2 style="margin-bottom: 1.5rem;">About ${state.settings.storeName}</h2>
+                        <p style="line-height: 1.75; margin-bottom: 1rem;">
+                            ${state.settings.storeName} specializes in premium silk thread bangles and comprehensive jewelry-making materials.
+                            We provide everything from beginner kits to professional-grade supplies for craft enthusiasts.
+                        </p>
+                        <p style="line-height: 1.75;">
+                            Located in Vellore, Tamil Nadu, we serve customers across India with quality products and excellent service.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.add('active');
+        }
+
+        function hideLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function handleLogin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === 'admin123') {
+                state.isAdmin = true;
+                state.currentPage = 'admin';
+                hideLoginModal();
+                render();
+            } else {
+                alert('Incorrect password. Try: admin123');
+            }
+        }
+
+        function showProductModal() {
+            const modal = document.getElementById('productModal');
+            const product = state.editingProduct || {};
+            
+            document.getElementById('productId').value = product.id || '';
+            document.getElementById('productName').value = product.name || '';
+            document.getElementById('productPrice').value = product.price || 0;
+            document.getElementById('productCategory').value = product.category || 'Bangles';
+            document.getElementById('productImage').value = product.image || '';
+            document.getElementById('productStock').value = product.stock || 0;
+            document.getElementById('productDescription').value = product.description || '';
+            
+            modal.classList.add('active');
+        }
+
+        function hideProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('active');
+            state.editingProduct = null;
+        }
+
+        function handleProductSave(e) {
+            e.preventDefault();
+            
+            const formData = {
+                id: parseInt(document.getElementById('productId').value) || null,
+                name: document.getElementById('productName').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                category: document.getElementById('productCategory').value,
+                image: document.getElementById('productImage').value,
+                stock: parseInt(document.getElementById('productStock').value),
+                description: document.getElementById('productDescription').value
+            };
+            
+            saveProduct(formData);
+            hideProductModal();
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            
+            let content = '';
+            if (state.currentPage === 'home') content = renderHome();
+            else if (state.currentPage === 'products') content = renderProducts();
+            else if (state.currentPage === 'cart') content = renderCart();
+            else if (state.currentPage === 'admin') content = renderAdmin();
+            else if (state.currentPage === 'about') content = renderAbout();
+            
+            app.innerHTML = renderHeader() + content + `
+                <div id="loginModal" class="modal">
+                    <div class="modal-content">
+                        <h2 style="margin-bottom: 1.5rem;">🔐 Admin Login</h2>
+                        <input 
+                            type="password" 
+                            id="adminPassword"
+                            placeholder="Enter admin password" 
+                            style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 0.5rem; margin-bottom: 1.5rem;"
+                            onkeypress="if(event.key === 'Enter') handleLogin()"
+                        />
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" style="flex: 1;" onclick="handleLogin()">Login</button>
+                            <button class="btn" style="flex: 1; background: #e5e7eb;" onclick="hideLoginModal()">Cancel</button>
+                        </div>
+                        <p style="text-align: center; margin-top: 1rem; padding: 0.75rem; background: #fef3c7; border-radius: 0.5rem; font-size: 0.875rem;">
+                            💡 Demo password: <strong>admin123</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div id="productModal" class="modal">
+                    <div class="modal-content">
+                        <h2 style="margin-bottom: 1.5rem;">${state.editingProduct?.id ? 'Edit Product' : 'Add New Product'}</h2>
+                        <form onsubmit="handleProductSave(event)">
+                            <input type="hidden" id="productId" />
+                            
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" id="productName" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Price (₹)</label>
+                                <input type="number" id="productPrice" step="0.01" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="productCategory">
+                                    ${categories.slice(1).map(cat => `<option value="${cat}">${cat}</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Image URL</label>
+                                <input type="url" id="productImage" placeholder="https://example.com/image.jpg" required />
+                                <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem;">
+                                    💡 Upload to <a href="https://imgur.com/upload" target="_blank" style="color: #2563eb;">imgur.com</a> and paste URL here
+                                </p>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Stock Quantity</label>
+                                <input type="number" id="productStock" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="productDescription" rows="3"></textarea>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                                <button type="submit" class="btn btn-primary" style="flex: 1;">💾 Save Product</button>
+                                <button type="button" class="btn" style="flex: 1; background: #e5e7eb;" onclick="hideProductModal()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="settingsModal" class="modal">
+                    <div class="modal-content">
+                        <h2 style="margin-bottom: 1.5rem;">⚙️ Edit Website Settings</h2>
+                        <form onsubmit="handleSettingsSave(event)">
+                            <div class="form-group">
+                                <label>Store Name</label>
+                                <input type="text" id="settingStoreName" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Tagline</label>
+                                <input type="text" id="settingTagline" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Homepage Title</label>
+                                <input type="text" id="settingHeroTitle" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Homepage Description</label>
+                                <textarea id="settingHeroDescription" rows="2" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="text" id="settingPhone" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="settingEmail" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Street Address</label>
+                                <input type="text" id="settingAddress" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label>City & Postal Code</label>
+                                <input type="text" id="settingCity" required />
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                                <button type="submit" class="btn btn-primary" style="flex: 1;">💾 Save Settings</button>
+                                <button type="button" class="btn" style="flex: 1; background: #e5e7eb;" onclick="hideSettingsModal()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
